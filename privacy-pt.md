@@ -15,7 +15,7 @@ Esta política explica quais informações a Arielzinha trata, para que são uti
 
 ## 1. Introdução
 
-Esta Política de Privacidade se aplica ao bot de música **Arielzinha** para Discord. Ela descreve o tratamento de dados realizado pela implementação disponível no repositório [DEVenur/Arielzinha](https://github.com/DEVenur/Arielzinha).
+Esta Política de Privacidade se aplica ao bot de música **Arielzinha** para Discord e descreve o tratamento de dados realizado por sua implementação.
 
 O tratamento efetivo pode variar conforme a configuração da instância, especialmente quanto ao banco de dados, aos registros de comandos, aos logs e às integrações habilitadas.
 
