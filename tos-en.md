@@ -48,7 +48,7 @@ Arielzinha's source code is distributed under the **GNU General Public License v
 
 GPL-2.0 grants rights to use, modify, and redistribute the code under the terms of that license. These Terms do not replace, reduce, or restrict the rights granted by the source-code license.
 
-Arielzinha is derived from [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot), originally created by zRitsu (Alex), and retains applicable attributions and notices from the upstream project.
+Arielzinha's current development uses [EmpireMuse](https://github.com/EmpireCommunity/EmpireMuse) as its reference codebase. EmpireMuse is an evolution derived from [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot), originally created by zRitsu (Alex). Applicable attributions and license notices from the upstream projects must be preserved.
 
 ### 5.2. Brand and visual identity
 
