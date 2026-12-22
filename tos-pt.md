@@ -48,7 +48,7 @@ O código-fonte da Arielzinha é distribuído sob a licença **GNU General Publi
 
 A GPL-2.0 concede direitos de uso, modificação e redistribuição do código nos termos da própria licença. Estes Termos não substituem, reduzem ou restringem os direitos concedidos pela licença do código.
 
-Arielzinha é um projeto derivado do [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot), originalmente criado por zRitsu (Alex), e mantém as atribuições e avisos aplicáveis ao projeto de origem.
+O desenvolvimento atual da Arielzinha utiliza como referência o [EmpireMuse](https://github.com/EmpireCommunity/EmpireMuse), uma evolução derivada do [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot), originalmente criado por zRitsu (Alex). As atribuições e os avisos de licença aplicáveis aos projetos de origem devem ser preservados.
 
 ### 5.2. Marca e identidade visual
 
