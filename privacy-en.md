@@ -1,6 +1,6 @@
 # Arielzinha Privacy Policy
 
-**Last updated:** November 3, 2026
+**Last updated:** December 22, 2026
 
 ## Summary
 
@@ -8,9 +8,10 @@ This policy explains what information Arielzinha processes, why it is used, and 
 
 - **Identifiers:** Discord user, server, and channel IDs are used for commands, settings, and permissions.
 - **Persisted data:** Server settings, user preferences, favorites, integrations, and Last.fm linking data may be stored.
-- **Commands and messages:** The bot receives server messages to identify commands and mention-based song requests. This policy does not claim that all message history is archived; however, optional command logging can record command text or submitted options.
+- **Commands and messages:** The bot receives messages to recognize commands and mention-based song requests. Aggregated usage records do not identify the person who issued a command; optional detailed command logging can contain user IDs.
+- **Retention:** Usage records and log files have separate configurable retention periods; this does not establish a global retention period for all data.
 - **Third parties:** Operation may involve Discord, Last.fm, music providers, hosting, and infrastructure services.
-- **Deletion:** The current code does not provide a public self-service mechanism to erase all data. Removing the bot from a server does not automatically delete records already stored.
+- **Deletion:** A self-service process is available to erase user-linked data after confirmation. It does not remove all operational records, backups, or data held by third parties.
 
 ## 1. Introduction
 
@@ -61,17 +62,18 @@ The bot can save playback queues associated with a user, including track metadat
 
 The scrobbling feature also maintains local auxiliary records for tracks that could not be identified or submitted to Last.fm. Local caches of metadata and query results are also used. These files should not be confused with a complete archive of all messages or all user activity.
 
-### 2.5. Messages, commands, and logs
+### 2.5. Messages, commands, usage records, and logs
 
-The bot receives server messages to recognize prefix commands, mentions, and song requests. This does not mean that every message is written to a database.
+The bot receives server messages to recognize prefix commands, mentions, and song requests. This does not mean that all messages are archived.
 
-There are, however, diagnostic options:
+The implementation has separate logging mechanisms:
 
-- **COMMAND_LOG:** when enabled, it records executed commands, user and server identifiers, and, for prefix commands, the message content. For slash commands, it records the command name and filled options. This option is disabled by default in the example configuration.
-- **ENABLE_LOGGER:** when enabled, it writes technical logs to `.logs/disnake.log`. The content depends on events and messages emitted by the libraries and the bot itself. This option is also disabled by default in the example configuration.
-- **Process output:** diagnostic and error messages may be sent to standard output. The hosting platform may capture and retain this output under its own settings.
+- **Usage records (`usage_events`):** this operational record is enabled to capture, in aggregate, when and where the bot is used. It may include timestamps, bot ID and name, server and text/voice channel IDs and names, event type, command or button label, outcome, fixed error label, and latency. Playback events may also include track title and artist, source, duration, the command that enqueued the track, listening time, and the end reason. These records do not include the ID, name, avatar, or other identifiers of the person who issued a command, nor the text entered in a search.
+- **`COMMAND_LOG`:** optional and disabled by default. When enabled, it records commands from non-owner users, including `user_id`, `guild_id`, the qualified command name, and summarized parameters. For prefix commands, free text is normally represented by its length; servers explicitly configured in `LOG_DEBUG_GUILDS` may also record limited free text after sanitization and secret redaction.
+- **Technical log files:** `LOG_FILE=auto` is the default: daily file logging is enabled outside the Docker image and disabled inside it; the operator can also force `on` or `off`. When enabled, files are stored as `.logs/disnake-YYYY-MM-DD.log`. Retention is controlled by `LOG_RETENTION_DAYS` (183 days by default, configurable from 30 to 730). `LOG_RETENTION_HOLD=true` suspends pruning of these files.
+- **Process output:** diagnostic messages and logs may also appear in the console/standard output. The hosting platform may capture and retain that output according to its own settings.
 
-The reviewed code does not define a universal period that guarantees automatic deletion of all such records.
+Usage records have their own retention period, described in Section 5. File logs follow `LOG_RETENTION_DAYS` only when file logging is enabled. These controls do not define a retention period for output captured by the hosting platform or for all other data.
 
 ## 3. Purposes of processing
 
@@ -95,13 +97,18 @@ Use of the bot may involve:
 
 We do not sell personal data. The instance operator should assess the third-party services actually enabled and their respective policies and terms.
 
-**Last.fm technical note:** in the reviewed code version, requests to the Last.fm API use the HTTP endpoint `http://ws.audioscrobbler.com/2.0/`, not HTTPS. This means that this integration does not provide HTTPS transport encryption in this implementation. The operator should consider this risk before enabling the integration.
+**Last.fm technical note:** in the reviewed implementation, requests to the API use HTTPS. For authenticated operations, the session key and signature parameters are sent in the body of a POST request rather than in the URL.
 
 ## 5. Storage and retention
 
 The implementation supports local TinyMongo storage or MongoDB, depending on configuration. In addition, certain auxiliary data — including scrobble records, caches, and saved queues — is written to local files.
 
-Storage duration depends on configuration, infrastructure, maintenance routines, and actions taken by the operator. The reviewed code does not establish a single retention period or guarantee automatic deletion of all data after a defined period.
+There are two main, independent automatic retention periods:
+
+- **Usage records (`USAGE_RETENTION_DAYS`):** 30 days by default, configurable from 1 to 365 days. In MongoDB, expiration uses a TTL index; in the local database, a pruning task runs hourly. This applies to the `usage_events` collection, not to other user or server data.
+- **Technical log files (`LOG_RETENTION_DAYS`):** 183 days by default, configurable from 30 to 730 days. This applies only to daily `.logs/disnake-YYYY-MM-DD.log` files when `LOG_FILE` has file logging enabled. Pruning runs at startup, when the date changes, and during periodic maintenance. `LOG_RETENTION_HOLD=true` suspends this pruning while enabled.
+
+`LOG_RETENTION_HOLD` does not suspend expiration of `usage_events`, and `USAGE_RETENTION_DAYS` does not control technical logs. Neither setting defines a retention period for user/server settings, favorites, integrations, saved queues, caches, backups, access logs from other services, or records held by the hosting provider. Those data follow their own mechanisms or depend on operator/provider actions and policies.
 
 Removing the bot from a server stops its operation in that server, but does not automatically remove existing records from the database, local files, backups, or hosting logs.
 
@@ -113,11 +120,13 @@ This policy should not be interpreted as a guarantee of encryption at rest, encr
 
 ## 7. Requests for access, correction, or deletion
 
-The current code does not provide a public command that allows users to view, export, or fully delete all data associated with their account.
+The implementation provides the `/delete_my_data` Discord command and a deletion option in the account area of the web panel. The request requires explicit confirmation; the panel also requires a recently authenticated session. The flow deletes user-linked data from the stores covered by the routine, including account records and personal preferences, integrations and Last.fm linking data, local scrobble records, personal radio settings, custom favorites associated with the user, playlists owned by the user, linked connections, and saved queue files. User references in shared radio stations are anonymized rather than deleting the entire station. Runtime caches, active connections, and panel sessions are also cleared.
 
-To request access, correction, or deletion, contact the operator through the [official Discord support server](https://dcserver.link/brasilpokedrink). Provide enough information to locate the records, but do not send passwords, tokens, or session keys.
+This process does not amount to deleting every record related to a person's activity. It does not delete general server settings, aggregated `usage_events` (which do not contain the ID of the person who issued a command, but may contain server/channel IDs and names and track metadata), technical logs, backups, output already captured by the hosting platform, or data held by external services. The process also writes a technical audit line containing the user's ID, request source and outcome, counts, and duration. That line may remain in logs until the applicable file or hosting-platform retention period expires.
 
-Data removal may require actions in the database and instance files. Deletion of backups and records retained by the hosting provider also depends on that provider's policies and available controls. The bot does not implement an automatic completion deadline.
+If the process reports a partial deletion, some stores could not be cleared; contact the operator through the [official Discord support server](https://dcserver.link/brasilpokedrink). For access or correction requests, or questions about data not covered by the automated process, use the same channel. Do not send passwords, tokens, or session keys.
+
+Deletion of backups and records held by the hosting provider or external services also depends on those providers' policies and available controls.
 
 ## 8. Children's privacy
 
