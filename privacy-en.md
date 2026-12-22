@@ -2,142 +2,112 @@
 
 **Last updated:** December 22, 2026
 
-## Summary
+## 1. About this policy
 
-This policy explains what information Arielzinha processes, why it is used, and the limitations of its retention and deletion controls.
+This policy explains how **Arielzinha**, a music bot for Discord, handles information when you use the service. It describes what data may be processed, why it is needed, which third parties may be involved, and how you can request deletion.
 
-- **Identifiers:** Discord user, server, and channel IDs are used for commands, settings, and permissions.
-- **Persisted data:** Server settings, user preferences, favorites, integrations, and Last.fm linking data may be stored.
-- **Commands and messages:** The bot receives messages to recognize commands and mention-based song requests. Aggregated usage records do not identify the person who issued a command; optional detailed command logging can contain user IDs.
-- **Retention:** Usage records and log files have separate retention periods set by the person responsible for configuring the instance. These are not options exposed to bot users and do not establish a global retention period for all data.
-- **Third parties:** Operation may involve Discord, Last.fm, music providers, hosting, and infrastructure services.
-- **Deletion:** A self-service process is available to erase user-linked data after confirmation. It does not remove all operational records, backups, or data held by third parties.
+Some information is used only while the bot is operating. Other information may be retained to provide preferences, integrations, and features across sessions. The data involved also depends on which features you use.
 
-## 1. Introduction
+## 2. Information we may process
 
-This Privacy Policy applies to **Arielzinha**, a music bot for Discord, and describes the data processing performed by its implementation.
+### Discord data
 
-Actual processing may vary depending on the instance configuration, particularly the database, command logging, technical logs, and enabled integrations.
+To respond to commands and operate in servers, Arielzinha uses identifiers and information made available by Discord, such as:
 
-## 2. Information processed
+- Your account ID;
+- Server and channel IDs and names;
+- Information needed to check permissions, roles, and participation in voice channels.
 
-### 2.1. Discord identifiers and context
+The bot may query member and voice-state information while player features are running. This does not mean that a complete history of your presence in voice channels is stored.
 
-During operation, the bot uses identifiers such as:
+### Account preferences and related information
 
-- The ID of the user executing a command;
-- Server (guild) and channel IDs;
-- Context information needed to check permissions, roles, channels, and voice-channel presence.
+Depending on the features you use, information associated with your account may be stored, such as a custom prefix, favorite links, preferences, recent track information, personal radio settings, and data required by integrations.
 
-The bot also queries member and voice-state information in real time to operate player features. The implementation uses this information during operation; this policy does not claim that a complete voice-presence history is stored.
+If you link your Last.fm account, your username, session key, and scrobbling preference may be processed. The session key allows the integration to access the linked account and should be protected as an authentication credential.
 
-### 2.2. Persisted user data
+If you use the web panel, information needed to maintain your session may be processed, such as your Discord user ID and username, global name, avatar, associated server information, and creation and last-access times. The internal session identifier is stored as a hash. The session record does not store the raw session token, Discord token, IP address, or user agent.
 
-The implementation maintains records associated with user IDs that may include:
+### Server settings
 
-- Custom command prefix;
-- Favorite links;
-- Integration data;
-- Tokens or integration credentials when used by related features;
-- Recent track information or history;
-- Last.fm username, session key, and scrobbling preference;
-- Other auxiliary data required by bot features;
-- Panel session data, when session persistence is enabled: Discord user ID and username, global name, avatar, associated server information, and creation/last-access times. The internal session identifier is stored as a hash; the raw session cookie or token, Discord token, IP address, and user agent are not stored in this record.
+To keep the bot working, settings associated with a server may be stored, including its prefix, controller channels, player customizations, roles, and playback preferences.
 
-The Last.fm session key is an account-access credential and must be treated as sensitive authentication information.
+### Queues, tracks, and auxiliary data
 
-### 2.3. Persisted server data
+Saved playback queues may contain track metadata, creation dates, and server IDs. The scrobbling feature may also keep auxiliary records for tracks that could not be identified or submitted to Last.fm. Caches may temporarily store metadata and query results.
 
-Records associated with servers may include:
+These records are not a complete archive of all Discord messages or all of your activity.
 
-- Server command prefix;
-- Player and controller-channel settings;
-- Skins and customizations;
-- Roles and settings related to player usage;
-- Voice-channel status and listen-along invites;
-- Other preferences required by enabled features.
+### Messages, commands, and technical records
 
-### 2.4. Queues, tracks, and auxiliary data
+Arielzinha receives messages to recognize commands, mentions, and music requests. This does not mean that every message sent in a server is archived.
 
-The bot can save playback queues associated with a user, including track metadata, creation date, and server ID. The implementation writes these queues to local files.
+Aggregated usage records may be kept to monitor the service. They may include timestamps, the server and channels involved, the command or button used, the outcome, latency, and information about the track played. These aggregated records do not identify the person who issued the command and do not include the text entered in a search.
 
-The scrobbling feature also maintains local auxiliary records for tracks that could not be identified or submitted to Last.fm. Local caches of metadata and query results are also used. These files should not be confused with a complete archive of all messages or all user activity.
+More detailed technical records may also exist. Depending on the service's operating settings, they may include a user ID, the command used, and summarized parameters. In specific diagnostic situations, limited text may also be recorded after processing to remove sensitive information.
 
-### 2.5. Messages, commands, usage records, and logs
+Technical log files and messages produced while the service runs may contain additional information. The hosting platform may also collect and retain operational data according to its own practices.
 
-The bot receives server messages to recognize prefix commands, mentions, and song requests. This does not mean that all messages are archived.
+## 3. How we use this information
 
-The implementation has separate logging mechanisms:
+Information is used to:
 
-- **Usage records (`usage_events`):** this operational record is enabled to capture, in aggregate, when and where the bot is used. It may include timestamps, bot ID, server and text/voice channel IDs and names, event type, command or button label, outcome, fixed error label, and latency. Playback events may also include track title and artist, source, duration, the command that enqueued the track, listening time, and the end reason. These records do not include the ID, name, avatar, or other identifiers of the person who issued a command, nor the text entered in a search.
-- **`COMMAND_LOG`:** optional and disabled by default. When enabled, it records commands from non-owner users, including `user_id`, `guild_id`, the qualified command name, and summarized parameters. For prefix commands, free text is normally represented by its length; servers explicitly configured in `LOG_DEBUG_GUILDS` may also record limited free text after sanitization and secret redaction.
-- **Technical log files:** `LOG_FILE=auto` is the default: daily file logging is enabled outside the Docker image and disabled inside it; the operator can also force `on` or `off`. When enabled, files are stored as `.logs/disnake-YYYY-MM-DD.log`. Retention is set by the instance operator through the `LOG_RETENTION_DAYS` environment variable (183 days by default; accepted range: 30–730 days). `LOG_RETENTION_HOLD=true` suspends pruning of these files.
-- **Process output:** diagnostic messages and logs may also appear in the console/standard output. The hosting platform may capture and retain that output according to its own settings.
+- Run commands and control music playback;
+- Apply settings, permissions, and preferences;
+- Maintain favorites, saved queues, and customizations;
+- Link your Last.fm account and submit tracks for now playing and scrobbling when you enable that feature;
+- Provide panel features and other integrations;
+- Identify errors, monitor service stability, and investigate misuse.
 
-Usage records have their own retention period, described in Section 5. File logs follow `LOG_RETENTION_DAYS` only when file logging is enabled. These controls do not define a retention period for output captured by the hosting platform or for all other data.
+## 4. Third-party services
 
-## 3. Purposes of processing
+Arielzinha may rely on external services:
 
-Data is used to:
+- **Discord:** provides the platform, commands, identifiers, and events required for the bot to operate.
+- **Last.fm:** when you link your account, the integration may retrieve information and submit track data such as artist, title, album, and duration.
+- **Music services:** depending on the source selected and the feature used, queries and metadata may be processed by services such as Spotify, Deezer, and Lavalink servers.
+- **Hosting and database providers:** support the bot's operation and store information needed for its features.
 
-- Execute commands and control music playback;
-- Apply user and server settings, permissions, and preferences;
-- Maintain favorites, saved queues, and customization features;
-- Link Last.fm accounts and submit tracks when the user enables scrobbling;
-- Maintain integrations and related features;
-- Diagnose errors, monitor operation, and investigate abuse when the relevant logging features are enabled.
+These services receive or process information needed for the features that rely on them, subject to their own operations and policies. Communication with the Last.fm API uses HTTPS; for authenticated operations, the session key is sent in the request body rather than in the URL.
 
-## 4. Third-party services and sharing
-
-Use of the bot may involve:
-
-- **Discord:** the platform through which the bot receives commands, identifiers, server context, and events required by its features.
-- **Last.fm:** when configured, the bot uses the Last.fm API to authenticate the account, retrieve information, and submit track data for now playing and scrobbling. This may include artist name, track title, album, duration, and session key.
-- **Music services:** depending on the source and feature used, queries and metadata may be processed by services such as Spotify, Deezer, and Lavalink servers configured for the instance.
-- **Hosting and database providers:** data may be stored on the operator's local infrastructure or in MongoDB, depending on the instance configuration. Hosting and database providers may have technical access to data under their infrastructure.
-
-We do not sell personal data. The instance operator should assess the third-party services actually enabled and their respective policies and terms.
-
-**Last.fm technical note:** in the reviewed implementation, requests to the API use HTTPS. For authenticated operations, the session key and signature parameters are sent in the body of a POST request rather than in the URL.
+We do not sell personal data.
 
 ## 5. Storage and retention
 
-The implementation supports local TinyMongo storage or MongoDB, depending on configuration. In addition, certain auxiliary data — including scrobble records, caches, and saved queues — is written to local files.
+Information may be stored in databases and in files used by the service. Retention depends on the type of information and its purpose.
 
-There are separate automatic expiration controls:
+Aggregated usage records have a default retention period of 30 days, but this period may vary. Technical log files, when kept, have a default retention period of 183 days, which may also vary. Panel sessions normally expire after up to 12 hours or 60 minutes of inactivity, whichever comes first.
 
-- **Usage records (`USAGE_RETENTION_DAYS`):** 30 days by default; the instance operator may set another value from 1 to 365 days. In MongoDB, expiration uses a TTL index; in the local database, a pruning task runs hourly. This applies to the `usage_events` collection, not to other user or server data.
-- **Technical log files (`LOG_RETENTION_DAYS`):** 183 days by default; the instance operator may set another value from 30 to 730 days. This applies only to daily `.logs/disnake-YYYY-MM-DD.log` files when `LOG_FILE` has file logging enabled. Pruning runs at startup, when the date changes, and during periodic maintenance. `LOG_RETENTION_HOLD=true` suspends this pruning while enabled.
-- **Panel sessions (`PANEL_SESSION_TTL_HOURS` and `PANEL_SESSION_IDLE_MINUTES`):** they expire at whichever limit occurs first: 12 hours maximum lifetime or 60 minutes of inactivity by default. The instance operator may set these limits from 1 to 168 hours and from 5 to 1,440 minutes, respectively. Sessions survive restarts only when `PANEL_SESSION_PERSIST=true` and a persistent secret is configured; in that case, they are stored in MongoDB or a local file. Without a persistent secret, sessions do not survive a restart. With `PANEL_SESSION_PERSIST=false`, persistence is disabled and saved sessions are deleted at the next startup.
+These periods do not establish a general retention period for all data. Preferences, settings, favorites, integrations, saved queues, caches, and backups may follow different rules. Hosting providers and external services may also retain their own records under their policies.
 
-`LOG_RETENTION_HOLD` does not suspend expiration of `usage_events`, and `USAGE_RETENTION_DAYS` does not control technical logs. Neither setting defines a retention period for user/server settings, favorites, integrations, saved queues, caches, backups, access logs from other services, or records held by the hosting provider. Those data follow their own mechanisms or depend on operator/provider actions and policies.
-
-Removing the bot from a server stops its operation in that server, but does not automatically remove existing records from the database, local files, backups, or hosting logs.
+Removing Arielzinha from a server stops it from operating in that server, but does not automatically delete information that has already been stored.
 
 ## 6. Security
 
-The operator should protect database files, backups, environment variables, tokens, and session keys, restricting access to authorized people. Security also depends on the configuration and practices of the hosting and database providers.
+Technical measures are used to protect information handled by the service. However, no system can guarantee absolute security. Data protection also depends on the hosting, database, and third-party services involved.
 
-This policy should not be interpreted as a guarantee of encryption at rest, encryption in transit across all services, or absolute security. The use of HTTPS for the Last.fm integration does not change the transport or storage practices of other services.
+We do not claim that all data is encrypted at rest or that every service uses the same security mechanisms.
 
-## 7. Requests for access, correction, or deletion
+## 7. Your rights and how to request deletion
 
-The implementation provides the `/delete_my_data` Discord command and a deletion option in the account area of the web panel. The request requires explicit confirmation; the panel also requires a recently authenticated session. The flow deletes user-linked data from the stores covered by the routine, including account records and personal preferences, integrations and Last.fm linking data, local scrobble records, personal radio settings, custom favorites associated with the user, playlists owned by the user, linked connections, and saved queue files. User references in shared radio stations are anonymized rather than deleting the entire station. Runtime caches, active connections, and panel sessions are also cleared.
+You can request deletion of information associated with your account by using the `/delete_my_data` command on Discord or the deletion option in the panel's account area. The process requires confirmation. When using the panel, you must also have a recently authenticated session.
 
-This process does not amount to deleting every record related to a person's activity. It does not delete general server settings, aggregated `usage_events` (which do not contain the ID of the person who issued a command, but may contain server/channel IDs and names and track metadata), technical logs, backups, output already captured by the hosting platform, or data held by external services. The process also writes a technical audit line containing the user's ID, request source and outcome, counts, and duration. That line may remain in logs until the applicable file or hosting-platform retention period expires.
+The process deletes personal data covered by the deletion routine, including preferences, integration and Last.fm linking data, local scrobble records, personal radio settings, custom favorites, playlists you own, linked connections, saved queues, and panel sessions. References associated with you in shared radio stations are anonymized rather than deleting the entire station.
 
-If the process reports a partial deletion, some stores could not be cleared; contact the operator through the [official Discord support server](https://dcserver.link/brasilpokedrink). For access or correction requests, or questions about data not covered by the automated process, use the same channel. Do not send passwords, tokens, or session keys.
+Deletion does not necessarily remove every operational record. General server settings, aggregated usage records, technical logs, backups, data already collected by the hosting platform, and information held by external services may remain. The process may also create a technical audit record documenting the outcome of your request.
 
-Deletion of backups and records held by the hosting provider or external services also depends on those providers' policies and available controls.
+If the process reports that deletion was partial, or if you want to request access to or correction of information, contact us through the [official Discord support server](https://dcserver.link/brasilpokedrink). Do not send passwords, tokens, or session keys.
+
+Deletion of data held directly by external services must also be requested from the relevant providers, under their procedures.
 
 ## 8. Children's privacy
 
-Use of Arielzinha must comply with the age requirements applicable to Discord and the user's region. The operator must not allow use of the service in violation of those requirements.
+Use of Arielzinha must comply with the age requirements applicable to Discord and the laws in your region.
 
 ## 9. Changes to this policy
 
-This policy may be updated to reflect changes to the code, configuration, or services used. The current version will be published in this repository.
+This policy may be updated when there are relevant changes to Arielzinha or to the way information is handled. The current version will be available on this page.
 
 ## 10. Contact
 
-For questions or requests relating to data processed by an Arielzinha instance, use the [official Discord support server](https://dcserver.link/brasilpokedrink).
+For questions or requests relating to privacy and information handled by Arielzinha, use the [official Discord support server](https://dcserver.link/brasilpokedrink).
