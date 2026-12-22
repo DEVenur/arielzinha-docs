@@ -1,6 +1,6 @@
 # Arielzinha
 
-Arielzinha é um bot de música para Discord, desenvolvido a partir do [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot). O projeto mantém a base e os créditos da implementação original, com desenvolvimento próprio no repositório [DEVenur/Arielzinha](https://github.com/DEVenur/Arielzinha).
+Arielzinha é um bot de música para Discord cujo desenvolvimento passa a utilizar como referência a base do [EmpireMuse](https://github.com/EmpireCommunity/EmpireMuse). O EmpireMuse é uma evolução derivada do [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot), e os créditos e avisos de licença aplicáveis à origem continuam preservados. O desenvolvimento específico da Arielzinha é mantido no repositório [DEVenur/Arielzinha](https://github.com/DEVenur/Arielzinha).
 
 O objetivo é oferecer reprodução e controle de música diretamente em servidores Discord, com comandos e recursos integrados à experiência do Discord.
 
@@ -32,11 +32,12 @@ Arielzinha é distribuída sob os termos da **GNU General Public License v2.0 (G
 
 Créditos à comunidade e aos projetos que sustentam a implementação original:
 
-- [zRitsu (Alex)](https://github.com/zRitsu), autor do [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot).
+- [EmpireCommunity](https://github.com/EmpireCommunity), mantenedora do [EmpireMuse](https://github.com/EmpireCommunity/EmpireMuse), base de referência adotada para o desenvolvimento da Arielzinha.
+- [zRitsu (Alex)](https://github.com/zRitsu), autor do [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot), projeto de origem do EmpireMuse.
 - [DisnakeDev](https://github.com/DisnakeDev) e [Rapptz](https://github.com/Rapptz/discord.py), pelo ecossistema da biblioteca Discord para Python.
 - [Pythonista Guild](https://github.com/PythonistaGuild), pelo [Wavelink](https://github.com/PythonistaGuild/Wavelink).
 - [Lavalink-Devs](https://github.com/lavalink-devs), pelo [Lavalink](https://github.com/lavalink-devs/Lavalink).
 - [DarrenOfficial, Appujet e AjieDev](https://free.lavalink.rf.gd/list), pela lista comunitária de servidores Lavalink.
-- Colaboradores que reportaram erros e contribuíram com o projeto original por meio de [issues](https://github.com/zRitsu/MuseHeart-MusicBot/issues) e da comunidade.
+- Colaboradores do EmpireMuse e do MuseHeart-MusicBot, incluindo contribuições registradas nos respectivos repositórios e comunidades.
 
 Para consultar outras atribuições de dependências da base original, veja o [dependency graph do MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot/network/dependencies).
