@@ -41,7 +41,8 @@ The implementation maintains records associated with user IDs that may include:
 - Tokens or integration credentials when used by related features;
 - Recent track information or history;
 - Last.fm username, session key, and scrobbling preference;
-- Other auxiliary data required by bot features.
+- Other auxiliary data required by bot features;
+- Panel session data, when session persistence is enabled: Discord user ID and username, global name, avatar, associated server information, and creation/last-access times. The internal session identifier is stored as a hash; the raw session cookie or token, Discord token, IP address, and user agent are not stored in this record.
 
 The Last.fm session key is an account-access credential and must be treated as sensitive authentication information.
 
@@ -103,10 +104,11 @@ We do not sell personal data. The instance operator should assess the third-part
 
 The implementation supports local TinyMongo storage or MongoDB, depending on configuration. In addition, certain auxiliary data — including scrobble records, caches, and saved queues — is written to local files.
 
-There are two main, independent automatic retention periods:
+There are separate automatic expiration controls:
 
 - **Usage records (`USAGE_RETENTION_DAYS`):** 30 days by default, configurable from 1 to 365 days. In MongoDB, expiration uses a TTL index; in the local database, a pruning task runs hourly. This applies to the `usage_events` collection, not to other user or server data.
 - **Technical log files (`LOG_RETENTION_DAYS`):** 183 days by default, configurable from 30 to 730 days. This applies only to daily `.logs/disnake-YYYY-MM-DD.log` files when `LOG_FILE` has file logging enabled. Pruning runs at startup, when the date changes, and during periodic maintenance. `LOG_RETENTION_HOLD=true` suspends this pruning while enabled.
+- **Panel sessions (`PANEL_SESSION_TTL_HOURS` and `PANEL_SESSION_IDLE_MINUTES`):** they expire at whichever limit occurs first: 12 hours maximum lifetime or 60 minutes of inactivity by default. The values can be configured from 1 to 168 hours and from 5 to 1,440 minutes, respectively. Sessions survive restarts only when `PANEL_SESSION_PERSIST=true` and a persistent secret is configured; in that case, they are stored in MongoDB or a local file. Without a persistent secret, sessions do not survive a restart. With `PANEL_SESSION_PERSIST=false`, persistence is disabled and saved sessions are deleted at the next startup.
 
 `LOG_RETENTION_HOLD` does not suspend expiration of `usage_events`, and `USAGE_RETENTION_DAYS` does not control technical logs. Neither setting defines a retention period for user/server settings, favorites, integrations, saved queues, caches, backups, access logs from other services, or records held by the hosting provider. Those data follow their own mechanisms or depend on operator/provider actions and policies.
 
