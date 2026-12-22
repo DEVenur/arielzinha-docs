@@ -1,6 +1,6 @@
 # Arielzinha
 
-Arielzinha é um bot de música para Discord cujo desenvolvimento passa a utilizar como referência a base do [EmpireMuse](https://github.com/EmpireCommunity/EmpireMuse). O EmpireMuse é uma evolução derivada do [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot), e os créditos e avisos de licença aplicáveis à origem continuam preservados. O desenvolvimento específico da Arielzinha é mantido no repositório [DEVenur/Arielzinha](https://github.com/DEVenur/Arielzinha).
+Arielzinha é um bot de música para Discord cujo desenvolvimento utiliza como referência a base do [EmpireMuse](https://github.com/EmpireCommunity/EmpireMuse). O EmpireMuse é uma evolução derivada do [MuseHeart-MusicBot](https://github.com/zRitsu/MuseHeart-MusicBot), e os créditos e avisos de licença aplicáveis à origem continuam preservados.
 
 O objetivo é oferecer reprodução e controle de música diretamente em servidores Discord, com comandos e recursos integrados à experiência do Discord.
 
@@ -17,9 +17,7 @@ O objetivo é oferecer reprodução e controle de música diretamente em servido
 
 ## Repositórios e suporte
 
-- **Código-fonte:** [DEVenur/Arielzinha](https://github.com/DEVenur/Arielzinha)
 - **Documentação:** [DEVenur/arielzinha-docs](https://github.com/DEVenur/arielzinha-docs)
-- **Problemas e sugestões:** [Issues do Arielzinha](https://github.com/DEVenur/Arielzinha/issues)
 
 ## Documentos legais
 
