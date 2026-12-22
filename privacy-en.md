@@ -15,7 +15,7 @@ This policy explains what information Arielzinha processes, why it is used, and 
 
 ## 1. Introduction
 
-This Privacy Policy applies to **Arielzinha**, a music bot for Discord. It describes data processing performed by the implementation available in the [DEVenur/Arielzinha repository](https://github.com/DEVenur/Arielzinha).
+This Privacy Policy applies to **Arielzinha**, a music bot for Discord, and describes the data processing performed by its implementation.
 
 Actual processing may vary depending on the instance configuration, particularly the database, command logging, technical logs, and enabled integrations.
 
