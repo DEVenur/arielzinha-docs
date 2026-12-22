@@ -116,7 +116,7 @@ Remover o bot de um servidor interrompe sua operação naquele servidor, mas nã
 
 O operador deve proteger os arquivos de banco de dados, backups, variáveis de ambiente, tokens e chaves de sessão, restringindo o acesso às pessoas autorizadas. A segurança também depende da configuração e das práticas do provedor de hospedagem e do banco de dados.
 
-Não é correto interpretar esta política como uma garantia de criptografia em repouso, criptografia em trânsito em todos os serviços ou segurança absoluta. Em particular, a integração Last.fm da versão consultada utiliza HTTP, conforme descrito acima.
+Não é correto interpretar esta política como uma garantia de criptografia em repouso, criptografia em trânsito em todos os serviços ou segurança absoluta. O uso de HTTPS na integração Last.fm não altera as práticas de transporte ou armazenamento dos demais serviços.
 
 ## 7. Solicitações de acesso, correção ou exclusão
 
