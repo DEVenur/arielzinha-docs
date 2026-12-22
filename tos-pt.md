@@ -44,7 +44,7 @@ O operador pode restringir ou encerrar o acesso em caso de abuso ou violação d
 
 ### 5.1. Código-fonte
 
-O código-fonte da Arielzinha é distribuído sob a licença **GNU General Public License v2.0 (GPL-2.0)**, conforme o arquivo de licença e os avisos de direitos autorais presentes no [repositório de código](https://github.com/DEVenur/Arielzinha).
+O código-fonte da Arielzinha é distribuído sob a licença **GNU General Public License v2.0 (GPL-2.0)**, conforme os termos da licença e os avisos de direitos autorais incluídos com o software.
 
 A GPL-2.0 concede direitos de uso, modificação e redistribuição do código nos termos da própria licença. Estes Termos não substituem, reduzem ou restringem os direitos concedidos pela licença do código.
 
