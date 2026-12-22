@@ -66,7 +66,7 @@ Arielzinha may rely on external services:
 - **Discord:** provides the platform, commands, identifiers, and events required for the bot to operate.
 - **Last.fm:** when you link your account, the integration may retrieve information and submit track data such as artist, title, album, and duration.
 - **Music services:** depending on the source selected and the feature used, queries and metadata may be processed by services such as Spotify, Deezer, and Lavalink servers.
-- **Hosting and database providers:** support the bot's operation and store information needed for its features.
+- **Hosting and database providers:** support the bot's operation and store information needed for its features. Arielzinha is currently hosted by [Altare](https://altare.gg/). As the hosting provider, Altare may process information and files stored on the server, as well as technical data needed to secure and operate its infrastructure. Altare's handling of data under its responsibility is described in its [Privacy Policy](https://altare.gg/en/privacy).
 
 These services receive or process information needed for the features that rely on them, subject to their own operations and policies. Communication with the Last.fm API uses HTTPS; for authenticated operations, the session key is sent in the request body rather than in the URL.
 
