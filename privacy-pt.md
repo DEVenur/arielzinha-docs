@@ -66,7 +66,7 @@ O funcionamento da Arielzinha pode envolver serviços externos:
 - **Discord:** fornece a plataforma, os comandos, identificadores e eventos necessários ao funcionamento do bot.
 - **Last.fm:** quando você vincula sua conta, a integração pode consultar informações e enviar dados de faixas, como artista, título, álbum e duração.
 - **Serviços de música:** dependendo da fonte escolhida e do recurso utilizado, consultas e metadados podem ser processados por serviços como Spotify, Deezer e servidores Lavalink.
-- **Hospedagem e banco de dados:** são utilizados para manter o bot em funcionamento e armazenar as informações necessárias aos recursos oferecidos.
+- **Hospedagem e banco de dados:** são utilizados para manter o bot em funcionamento e armazenar as informações necessárias aos recursos oferecidos. A Arielzinha está atualmente hospedada na [Altare](https://altare.gg/). Como provedora de hospedagem, a Altare pode processar informações e arquivos armazenados no servidor, além de dados técnicos necessários à segurança e à operação da infraestrutura. O tratamento de dados sob responsabilidade da Altare é descrito em sua [Política de Privacidade](https://altare.gg/en/privacy).
 
 Esses serviços recebem ou processam apenas as informações necessárias às funcionalidades que dependem deles, conforme suas próprias operações e políticas. A comunicação com a API do Last.fm utiliza HTTPS; nas operações autenticadas, a chave de sessão é enviada no corpo da requisição, e não na URL.
 
