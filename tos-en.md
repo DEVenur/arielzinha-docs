@@ -44,7 +44,7 @@ The operator may restrict or terminate access in response to abuse or violations
 
 ### 5.1. Source code
 
-Arielzinha's source code is distributed under the **GNU General Public License v2.0 (GPL-2.0)**, as set out in the license file and copyright notices in the [source repository](https://github.com/DEVenur/Arielzinha).
+Arielzinha's source code is distributed under the **GNU General Public License v2.0 (GPL-2.0)**, according to the license terms and copyright notices included with the software.
 
 GPL-2.0 grants rights to use, modify, and redistribute the code under the terms of that license. These Terms do not replace, reduce, or restrict the rights granted by the source-code license.
 
