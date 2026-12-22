@@ -41,7 +41,8 @@ A implementação possui registros associados ao ID do usuário que podem inclui
 - token ou credenciais de integração, quando utilizados pelos recursos correspondentes;
 - histórico ou informações recentes de faixas;
 - nome de usuário, chave de sessão do Last.fm e preferência de scrobble;
-- dados auxiliares necessários às funcionalidades do bot.
+- dados auxiliares necessários às funcionalidades do bot;
+- dados de sessão do painel, quando a persistência estiver habilitada: ID e nome de usuário do Discord, nome global, avatar e informações dos servidores associados, além dos horários de criação e último acesso. O identificador interno da sessão é armazenado em hash; o cookie ou token bruto da sessão, token do Discord, IP e user-agent não são gravados nesse registro.
 
 A chave de sessão do Last.fm é uma credencial de acesso à conta vinculada e deve ser tratada como informação sensível de autenticação.
 
@@ -103,10 +104,11 @@ Não vendemos dados pessoais. O operador da instância deve avaliar os serviços
 
 A implementação suporta armazenamento em TinyMongo local ou MongoDB, conforme a configuração. Além disso, determinados dados auxiliares — incluindo dados de scrobble, caches e filas salvas — são gravados em arquivos locais.
 
-Há dois prazos automáticos principais, independentes entre si:
+Há controles automáticos de expiração independentes entre si:
 
 - **Registro de uso (`USAGE_RETENTION_DAYS`):** 30 dias por padrão, configurável de 1 a 365 dias. No MongoDB, a expiração é feita por índice TTL; no banco local, uma rotina de poda é executada a cada hora. O prazo vale para a coleção `usage_events`, não para os demais dados do usuário ou do servidor.
 - **Logs técnicos em arquivo (`LOG_RETENTION_DAYS`):** 183 dias por padrão, configurável de 30 a 730 dias. Aplica-se somente aos arquivos diários `.logs/disnake-AAAA-MM-DD.log`, quando `LOG_FILE` mantém o arquivo habilitado. A poda ocorre na inicialização, na troca do dia e durante a manutenção periódica. `LOG_RETENTION_HOLD=true` suspende essa poda enquanto estiver ativo.
+- **Sessões do painel (`PANEL_SESSION_TTL_HOURS` e `PANEL_SESSION_IDLE_MINUTES`):** expiram pelo limite que ocorrer primeiro: 12 horas de duração máxima ou 60 minutos de inatividade por padrão. Os valores podem ser configurados, respectivamente, entre 1 e 168 horas e entre 5 e 1.440 minutos. As sessões só sobrevivem a reinícios quando `PANEL_SESSION_PERSIST=true` e um segredo persistente está configurado; nesse caso, são armazenadas no MongoDB ou em arquivo local. Sem segredo persistente, as sessões não sobrevivem ao reinício. Com `PANEL_SESSION_PERSIST=false`, a persistência é desativada e as sessões salvas são apagadas na próxima inicialização.
 
 `LOG_RETENTION_HOLD` não suspende a expiração de `usage_events`, e `USAGE_RETENTION_DAYS` não controla logs técnicos. Nenhuma dessas variáveis define a retenção de configurações de usuários/servidores, favoritos, integrações, filas salvas, caches, backups, logs de acesso de outros serviços ou registros mantidos pela hospedagem. Esses dados seguem mecanismos próprios ou dependem das ações e políticas do operador/provedor.
 
