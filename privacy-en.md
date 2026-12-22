@@ -116,7 +116,7 @@ Removing the bot from a server stops its operation in that server, but does not 
 
 The operator should protect database files, backups, environment variables, tokens, and session keys, restricting access to authorized people. Security also depends on the configuration and practices of the hosting and database providers.
 
-This policy should not be interpreted as a guarantee of encryption at rest, encryption in transit across all services, or absolute security. In particular, the reviewed Last.fm integration uses HTTP, as described above.
+This policy should not be interpreted as a guarantee of encryption at rest, encryption in transit across all services, or absolute security. The use of HTTPS for the Last.fm integration does not change the transport or storage practices of other services.
 
 ## 7. Requests for access, correction, or deletion
 
